@@ -13,7 +13,7 @@ This repository packages templates, default values, JSON Schema validation, and 
 ```bash
 # OCI registry (SSM default: bindSource is the pod's fabric IPv6, unique per replica)
 helm install proxy oci://ghcr.io/lightwebinc/charts/shard-proxy \
-  --version 0.7.13 -n bsv-mcast --create-namespace \
+  --version 0.7.14 -n bsv-mcast --create-namespace \
   --set networking.multus.fabricIPv6=2001:db8::21/64 \
   --set config.bindSource=2001:db8::21
 
