@@ -14,7 +14,7 @@ This repository packages templates, default values, JSON Schema validation, and 
 # DaemonSet over a labeled set of fabric nodes (recommended). SSM default: at
 # least one bootstrap source list is required (here the shard-manifest source)
 helm install listener oci://ghcr.io/lightwebinc/charts/shard-listener \
-  --version 0.8.6 -n bsv-mcast --create-namespace \
+  --version 0.8.7 -n bsv-mcast --create-namespace \
   --set workloadType=DaemonSet \
   --set 'nodeSelector.bsv-mcast/role=listener' \
   --set config.retryEndpoints='[2001:db8::24]:9300\,[2001:db8::25]:9300\,[2001:db8::26]:9300' \
