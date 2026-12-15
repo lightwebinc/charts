@@ -365,6 +365,7 @@ Usage: include "shard-listener.optEnv" (list "NAME" .Values.config.key)
 {{- include "shard-listener.optEnv" (list "REASSEMBLY_TTL" .Values.config.reassemblyTtl) }}
 {{- include "shard-listener.optEnv" (list "REBUCKET_RELAY" .Values.config.rebucketRelay) }}
 {{- include "shard-listener.optEnv" (list "RETRY_TEE" .Values.config.retryTee) }}
+{{- include "shard-listener.optEnv" (list "RETRY_TEE_SKIP_SOURCE" .Values.config.retryTeeSkipSource) }}
 {{- with .Values.extraEnv }}
 {{ toYaml . }}
 {{- end }}

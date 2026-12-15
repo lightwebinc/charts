@@ -21,5 +21,7 @@
 + name: REBUCKET_RELAY
 + name: RETRY_TEE
 + value: "[::1]:9002"
++ name: RETRY_TEE_SKIP_SOURCE
++ value: "2001:db8::10"
 # No number reaches the pod spec in scientific notation.
 - e+0
