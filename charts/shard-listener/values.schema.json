@@ -211,6 +211,9 @@
         "retryTee": {
           "type": "string"
         },
+        "retryTeeSkipSource": {
+          "type": "string"
+        },
         "egressProto": {
           "type": "string",
           "enum": [

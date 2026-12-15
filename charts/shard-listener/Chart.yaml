@@ -2,7 +2,7 @@ apiVersion: v2
 name: shard-listener
 description: IPv6 multicast shard subscriber for the Bitcoin transaction distribution network
 type: application
-version: 0.8.7
+version: 0.8.8
 # appVersion MUST equal a tag published on ghcr.io/lightwebinc/shard-listener
 # (the chart's tag:"" default pulls this). Images are published manually via the
 # binary repo's image-publish.yml workflow; bump appVersion ONLY in lockstep with
@@ -27,6 +27,8 @@ icon: https://raw.githubusercontent.com/lightwebinc/bsv-multicast/main/.assets/i
 annotations:
   artifacthub.io/license: Apache-2.0
   artifacthub.io/changes: |
+    - kind: added
+      description: config.retryTeeSkipSource (RETRY_TEE_SKIP_SOURCE, image >= 1.38.0), sources the receive-side retry tee does not mirror
     - kind: changed
       description: appVersion 1.38.1: built with Go 1.27.5, shard-common v0.29.1; the binary adds -retry-tee-skip-source (not yet exposed by this chart)
     - kind: changed

@@ -22,3 +22,4 @@ config:
   reassemblyTtl: "20s"
   rebucketRelay: true
   retryTee: "[::1]:9002"
+  retryTeeSkipSource: "2001:db8::10"

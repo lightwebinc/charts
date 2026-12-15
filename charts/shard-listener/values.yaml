@@ -303,6 +303,7 @@ config:
   reassemblyTtl: ""             # REASSEMBLY_TTL: wait before an incomplete reassembly slot asks for its fragments (binary default 10s)
   rebucketRelay: null           # REBUCKET_RELAY: this listener re-buckets on purpose (binary default false)
   retryTee: ""                  # RETRY_TEE: mirror received frames to a co-resident retry-endpoint's -tee-listen, e.g. "[::1]:9002"
+  retryTeeSkipSource: ""        # RETRY_TEE_SKIP_SOURCE: comma-separated sources the retry tee does not mirror (image >= 1.38.0); name a source only when another tee already gives its frames to the endpoint
 
 service:
   type: ClusterIP
