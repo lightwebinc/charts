@@ -13,6 +13,8 @@ Helm charts for the lightwebinc multicast services, published to
 | [subtx-generator](charts/subtx-generator) | the test traffic generator |
 | [teranode-bridge](charts/teranode-bridge) | the Teranode bridge |
 
+![The release workflow publishes each chart to the registry, and an operator installs it into a Kubernetes cluster with helm install](docs/figures/chart-flow.svg)
+
 Install a released chart straight from the registry:
 
 ```bash

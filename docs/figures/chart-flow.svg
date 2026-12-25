@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">charts: Helm charts for the multicast services</title>
+  <desc id="d">A maintainer bumps a chart version and runs the release workflow, which publishes the chart to an OCI registry. An operator runs helm install with a chart and a version, and the service runs in a Kubernetes cluster. A lint workflow lints and renders every chart a change touches.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- maintainer -->
+  <rect class="box" x="24" y="53" width="190" height="86" rx="12"/>
+  <text class="h" x="40" y="83">Maintainer</text>
+  <text class="s" x="40" y="103">bumps a chart version,</text>
+  <text class="s" x="40" y="120">runs the release</text>
+
+  <path class="line" d="M214 96H256" marker-end="url(#a)"/>
+
+  <!-- this repository -->
+  <rect class="key" x="260" y="46" width="200" height="100" rx="12"/>
+  <text class="w" x="276" y="78">charts</text>
+  <text class="wb" x="276" y="101">seven Helm charts,</text>
+  <text class="wb" x="276" y="118">each versioned alone</text>
+
+  <path class="line" d="M460 96H686" marker-end="url(#a)"/>
+  <text class="lab" x="496" y="84">release workflow publishes</text>
+
+  <!-- registry -->
+  <rect class="box" x="690" y="53" width="250" height="86" rx="12"/>
+  <text class="h" x="706" y="83">Chart registry</text>
+  <text class="s" x="706" y="103">ghcr.io/lightwebinc/charts,</text>
+  <text class="s" x="706" y="120">served as OCI</text>
+
+  <path class="line" d="M815 139V232" marker-end="url(#a)"/>
+  <text class="lab" x="828" y="190">chart, by version</text>
+
+  <!-- lint -->
+  <path class="line" d="M300 146V200H134V245" marker-end="url(#a)"/>
+  <text class="lab" x="146" y="228">on every change</text>
+  <rect class="box" x="24" y="249" width="220" height="86" rx="12"/>
+  <text class="h" x="40" y="279">Lint workflow</text>
+  <text class="s" x="40" y="299">lints and renders every</text>
+  <text class="s" x="40" y="316">chart the change touches</text>
+
+  <!-- operator -->
+  <rect class="box" x="390" y="249" width="170" height="86" rx="12"/>
+  <text class="h" x="406" y="279">Operator</text>
+  <text class="s" x="406" y="299">picks a chart</text>
+  <text class="s" x="406" y="316">and a version</text>
+
+  <path class="line" d="M560 292H686" marker-end="url(#a)"/>
+  <text class="lab" x="584" y="280">helm install</text>
+
+  <!-- cluster -->
+  <rect class="node" x="690" y="236" width="250" height="124" rx="14"/>
+  <text class="h" x="706" y="262">Kubernetes cluster</text>
+  <text class="s" x="706" y="285">shard-proxy, shard-listener,</text>
+  <text class="s" x="706" y="302">shard-manifest, retry-endpoint,</text>
+  <text class="s" x="706" y="319">subtx-generator, arcade-bridge,</text>
+  <text class="s" x="706" y="336">teranode-bridge</text>
+</svg>
