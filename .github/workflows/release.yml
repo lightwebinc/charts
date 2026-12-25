@@ -34,7 +34,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: lightwebinc/ci/.github/workflows/helm-release.yml@5de03747eaeb8385fde504087a3e78c0e221d2df # v0.8.1
+    uses: lightwebinc/ci/.github/workflows/helm-release.yml@55ab3aeb944123dd61d187a606b0000f6a265c18 # v0.8.3
     with:
       chart-path: charts/${{ inputs.chart }}
       dry-run: ${{ inputs.dry-run }}
