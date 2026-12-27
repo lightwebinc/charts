@@ -2,12 +2,12 @@ apiVersion: v2
 name: retry-endpoint
 description: BSV multicast retry endpoint, caches frames and retransmits on NACK
 type: application
-version: 0.6.1
+version: 0.7.0
 # appVersion MUST equal a tag published on ghcr.io/lightwebinc/retry-endpoint
 # (the chart's tag:"" default pulls this). Images are published manually via the
 # binary repo's image-publish.yml workflow; bump appVersion ONLY in lockstep with
 # an image publish: binary git tags (v1.4.x) are NOT image tags until published.
-appVersion: "1.22.0"
+appVersion: "1.23.0"
 kubeVersion: ">= 1.27.0-0"
 keywords:
   - bitcoin
@@ -27,6 +27,8 @@ icon: https://raw.githubusercontent.com/lightwebinc/bsv-multicast/main/.assets/i
 annotations:
   artifacthub.io/license: Apache-2.0
   artifacthub.io/changes: |
+    - kind: changed
+      description: appVersion 1.23.0: shard-common v0.35.0; the image reads -egress-hoplimit (beacons and multicast repair copies, default 1) and -beacon-port (default 9300)
     - kind: added
       description: config.beaconPort (BEACON_PORT, the destination port of ADVERT beacons); config.egressHoplimit is read by images after 1.22.0 and is no longer described as a no-op
     - kind: changed
