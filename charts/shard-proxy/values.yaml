@@ -1,10 +1,11 @@
 # Default values for shard-proxy.
-# Most binary flags are exposed under .config; advanced ones empty/disabled by
-# default. extraEnv-only (not modeled here): REQUIRE_EF, ALLOW_STAMPED_INGRESS,
-# VERIFY_PAYLOAD_HASH, VERIFY_SUBTREE_ROOT, BSP_RECV_BATCH, BSP_RETRY_TEE,
-# BSP_RECV_BUF_BYTES, BSP_PPROF, INGRESS_DEDUP, CONTROL_GROUP_COMPAT (all read by the default
+# The binary's flags are exposed under .config; advanced ones empty/disabled by
+# default. The optional flags at the end of .config (REQUIRE_EF,
+# ALLOW_STAMPED_INGRESS, VERIFY_PAYLOAD_HASH, VERIFY_SUBTREE_ROOT, BSP_RECV_BATCH,
+# BSP_RETRY_TEE, BSP_RECV_BUF_BYTES, BSP_PPROF, INGRESS_DEDUP,
+# CONTROL_GROUP_COMPAT) render only when set. All are read by the default
 # appVersion image; VERIFY_SUBTREE_ROOT needs image >= 1.39.0 and the
-# stamped-ingress / payload-hash pair needs image >= 1.34.1).
+# stamped-ingress / payload-hash pair needs image >= 1.34.1.
 
 # HA NOTE: the proxy is the ingress datapath. replicaCount=1 is a single point of
 # failure: a pod restart drops ingress until it is rescheduled. The proxy holds no
@@ -72,8 +73,7 @@ networking:
   host:
     dnsPolicy: ClusterFirstWithHostNet
 
-# Application configuration. Mirrors most flags in shard-proxy/config/config.go
-# (see README for the extraEnv-only set).
+# Application configuration. Mirrors the flags in shard-proxy/config/config.go.
 config:
   listenAddr: "[::]"
   udpListenPort: 8725
@@ -129,7 +129,10 @@ config:
   mcGroupId: "0x000B"
 
   # SSM (RFC 4607). See bsv-multicast/DESIGN.md#source-specific-multicast-ssm.
-  # sourceMode: "ssm" (default, first-class; FF3x, PIM-SSM) or "asm" (FF0x; lab/dev fallback).
+  # sourceMode: "ssm" (default, first-class; receivers join (S,G), PIM-SSM) or
+  # "asm" (lab/dev fallback). The group addresses are FF0X::B:idx in both modes
+  # from image 1.45.0; an older image puts ssm groups on FF3X::B:idx, and the two
+  # do not interoperate.
   # bindSource: required when sourceMode=ssm. MUST be unique per replica
   # (anycast across replicas breaks PIM-SSM RPF). Set to the per-pod
   # IPv6 from your Multus/Whereabouts allocation, e.g.
@@ -213,7 +216,7 @@ config:
   # Optional binary flags. Each renders only when set: "" or null passes
   # nothing, so the binary default applies and an older image keeps working.
   allowStampedIngress: null  # ALLOW_STAMPED_INGRESS: admit framed input that already carries a SeqNum (relay hop, spine collect lane; binary default false)
-  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; control-plane group prefix during the FF0x to FF3x move
+  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; from image 1.45.0 all three yield the same FF0X::B:FFFD group at site and global scope; kept so existing configs parse
   ingressDedup: null         # INGRESS_DEDUP: false bypasses ingress TxID dedup entirely (binary default true)
   pprof: null                # BSP_PPROF: serve net/http/pprof at /debug/pprof/* on the metrics port (profiling only; binary default false)
   recvBatch: null            # BSP_RECV_BATCH: datagrams per recvmmsg syscall (binary default 32; 1 = per-packet path)

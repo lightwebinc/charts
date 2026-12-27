@@ -87,8 +87,10 @@ control-plane traces. See the
   re-resolve interval; last-good AAAAs are retained on transient
   failures.
 - Every emitted manifest sets `Flags.SourceModeSSM` (BRC-139 bit 3)
-  so listeners switch their data-plane address derivation to the
-  `FF3x::/32` SSM prefix.
+  so listeners join the data-plane groups as `(S,G)` with the listed
+  sources. The group addresses stay `FF0X::B:idx` in either mode
+  (image 0.5.0 and the matching proxy, listener and retry images;
+  older images put `ssm` groups on `FF3X::B:idx`).
 - The shard-manifest pod's own per-pod IPv6 (Multus + Whereabouts)
   is what receivers pass to the listener's `-ssm-bootstrap-manifest`
   flag (helm: `config.ssmBootstrap.manifest`) to `(S,G)`-join the

@@ -1,9 +1,9 @@
 # Default values for retry-endpoint.
 # Most binary flags are exposed under .config; advanced ones empty/disabled by default.
-# extraEnv-only: RL_SENDER_RATE / RL_SENDER_WINDOW, TEE_LISTEN and MC_JOIN_ENABLED
-# (tee ingest + join gate, image >= 1.10.1), CONTROL_GROUP_COMPAT, INGRESS_WORKERS,
-# INGRESS_RECV_BUF_BYTES, INGRESS_QUEUE_DEPTH and INGRESS_PROCS (the last two need
-# image >= 1.15.0) and CACHE_MAX_BYTES (image >= 1.16.0).
+# The optional flags at the end of .config (tee ingest and the join gate,
+# CONTROL_GROUP_COMPAT, the INGRESS_* sizing flags, the cache byte caps, the
+# dedup claim pair, PPROF_LISTEN) render only when set; the README lists the
+# image each one needs. extraEnv-only: RL_SENDER_RATE / RL_SENDER_WINDOW.
 
 replicaCount: 1
 
@@ -49,9 +49,8 @@ networking:
   host:
     dnsPolicy: ClusterFirstWithHostNet
 
-# Most flags in retry-endpoint/config/config.go; -rl-sender-rate/-rl-sender-window,
-# -tee-listen, -mc-join-enabled, -control-group-compat, the -ingress-* sizing
-# flags and -cache-max-bytes are settable via extraEnv.
+# Most flags in retry-endpoint/config/config.go; -rl-sender-rate/-rl-sender-window
+# are settable via extraEnv.
 config:
   # Ingress (multicast receive)
   mcIface: "eth0"
@@ -190,7 +189,7 @@ config:
   # nothing, so the binary default applies and an older image keeps working.
   cacheArenaBytes: null      # CACHE_ARENA_BYTES: memory backend: one block of this many bytes, allocated at start, is the byte cap (binary default 0 = per fragment)
   cacheMaxBytes: null        # CACHE_MAX_BYTES: memory backend byte cap (binary default 0 = no limit); not read when cacheArenaBytes is set
-  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only (binary default) | both | derived; prefix of the BRC-129 0xFFFD groups advertised into
+  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only (binary default) | both | derived; from image 1.22.0 all three yield the same FF0X::B:FFFD group at site and global scope; kept so existing configs parse
   dedupBreakerWindow: ""     # DEDUP_BREAKER_WINDOW: after a dedup claim fails, skip claims this long (the frame goes out at once); "0s" = no breaker (binary default 5s)
   # DEDUP_CLAIM_TIMEOUT: with cacheBackend redis or aerospike it applies only while it
   # is shorter than cacheOpTimeout and the claims get a client of their own; otherwise

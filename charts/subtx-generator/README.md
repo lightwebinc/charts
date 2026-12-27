@@ -4,7 +4,7 @@
 
 Helm chart for [subtx-generator](https://github.com/lightwebinc/subtx-generator): the BSV multicast load and control-frame tooling.
 
-This repository packages templates, default values, JSON Schema validation, and CI workflows for the generator. The application source lives in [`subtx-generator`](https://github.com/lightwebinc/subtx-generator).
+This chart packages templates, default values, JSON Schema validation, and lint scenarios for the generator. The application source lives in [`subtx-generator`](https://github.com/lightwebinc/subtx-generator).
 
 ## Modes
 

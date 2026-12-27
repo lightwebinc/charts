@@ -4,7 +4,7 @@
 
 Helm chart for [shard-listener](https://github.com/lightwebinc/shard-listener): the IPv6 multicast shard subscriber in the BSV multicast transaction distribution pipeline.
 
-This repository packages templates, default values, JSON Schema validation, and CI workflows for the listener. The application source lives in [`shard-listener`](https://github.com/lightwebinc/shard-listener).
+This chart packages templates, default values, JSON Schema validation, and lint scenarios for the listener. The application source lives in [`shard-listener`](https://github.com/lightwebinc/shard-listener).
 
 ## Install
 

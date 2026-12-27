@@ -4,7 +4,7 @@
 
 Helm chart for [teranode-bridge](https://github.com/lightwebinc/teranode-bridge): the landing-tier bridge for pushed delivery into an **unmodified** Teranode cluster.
 
-This repository packages templates, default values, JSON Schema validation, and CI workflows for the bridge. The application source lives in [`teranode-bridge`](https://github.com/lightwebinc/teranode-bridge).
+This chart packages templates, default values, JSON Schema validation, and lint scenarios for the bridge. The application source lives in [`teranode-bridge`](https://github.com/lightwebinc/teranode-bridge).
 
 The binary is configured by **CLI flags only**, no environment fallback, no config file, so the Deployment renders `args:` from `.config` in [`values.yaml`](values.yaml). Empty / `0` / `"0s"` / `false` values are omitted so the binary default applies; anything unmodeled goes in `extraArgs`.
 
