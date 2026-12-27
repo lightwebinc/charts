@@ -14,7 +14,7 @@ This chart packages templates, default values, JSON Schema validation, and lint 
 # SSM default: bindSource is the pod's fabric IPv6, and at least one bootstrap
 # source list is required (here the shard-manifest source); see SSM below
 helm install retry-node-1 oci://ghcr.io/lightwebinc/charts/retry-endpoint \
-  --version 0.6.0 -n bsv-mcast --create-namespace \
+  --version 0.6.1 -n bsv-mcast --create-namespace \
   --set networking.multus.fabricIPv6=2001:db8::24/64 \
   --set config.nackAddr=2001:db8::24 \
   --set config.bindSource=2001:db8::24 \
@@ -67,7 +67,7 @@ helm install retry-node-1 . -f examples/collapsed-node.yaml \
   --set 'config.ssmBootstrap.manifest={<shard-manifest source IPv6>}'
 ```
 
-`config.nackAddr` stays required (see above), and so does a bootstrap source list under the default `sourceMode: ssm` (see [SSM](#ssm-source-specific-multicast)); set `config.bindSource` to the same address, since SSM listeners pre-declare this endpoint's beacons against it; on a multi-NIC edge also set `config.egressIface` to the retransmission NIC when it differs from `config.mcIface`. Note that `config.egressHoplimit` is currently a **no-op** (the binary does not read `EGRESS_HOPLIMIT`): raise the multicast hop limit at the host level if retransmits must cross a mesh/tunnel hop.
+`config.nackAddr` stays required (see above), and so does a bootstrap source list under the default `sourceMode: ssm` (see [SSM](#ssm-source-specific-multicast)); set `config.bindSource` to the same address, since SSM listeners pre-declare this endpoint's beacons against it; on a multi-NIC edge also set `config.egressIface` to the retransmission NIC when it differs from `config.mcIface`. Set `config.egressHoplimit` above 1 when beacons and multicast retransmits must cross a router or a mesh/tunnel hop (images after 1.22.0 read `EGRESS_HOPLIMIT`; with an older image raise the hop limit at the host level).
 
 ## Values reference
 

@@ -85,6 +85,7 @@ manifest:
   scope: "site"                       # comma list: link,site,org,global
   port: 9001                          # UDP destination port
   mcGroupId: "0x000B"                 # IANA group-id (BRC-129)
+  egressHoplimit: 0                   # EGRESS_HOPLIMIT, the IPv6 multicast hop limit of manifests; 0 = unset (binary default 1); raise to cross routers (images after 0.5.0)
   iface: ""                           # egress interface; empty = auto-pick (set explicitly when using multus/host)
   announceInterval: "300s"
   ttl: "0s"                           # 0 = consumer default (3× interval)

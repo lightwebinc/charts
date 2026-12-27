@@ -218,6 +218,8 @@ Usage: include "retry-endpoint.optEnv" (list "NAME" .Values.config.key)
   value: {{ .Values.config.beaconPreference | quote }}
 - name: BEACON_INTERVAL
   value: {{ .Values.config.beaconInterval | quote }}
+- name: BEACON_PORT
+  value: {{ .Values.config.beaconPort | quote }}
 - name: BEACON_SCOPE
   value: {{ .Values.config.beaconScope | quote }}
 - name: BEACON_FLAGS_UNICAST
