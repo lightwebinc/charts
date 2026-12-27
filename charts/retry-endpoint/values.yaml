@@ -189,7 +189,7 @@ config:
   # nothing, so the binary default applies and an older image keeps working.
   cacheArenaBytes: null      # CACHE_ARENA_BYTES: memory backend: one block of this many bytes, allocated at start, is the byte cap (binary default 0 = per fragment)
   cacheMaxBytes: null        # CACHE_MAX_BYTES: memory backend byte cap (binary default 0 = no limit); not read when cacheArenaBytes is set
-  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only (binary default) | both | derived; at site and global scope all three yield the same FF0X::B:FFFD group; kept so existing configs parse
+  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only (binary default) | both | derived; from image 1.22.0 all three yield the same FF0X::B:FFFD group at site and global scope; kept so existing configs parse
   dedupBreakerWindow: ""     # DEDUP_BREAKER_WINDOW: after a dedup claim fails, skip claims this long (the frame goes out at once); "0s" = no breaker (binary default 5s)
   # DEDUP_CLAIM_TIMEOUT: with cacheBackend redis or aerospike it applies only while it
   # is shorter than cacheOpTimeout and the claims get a client of their own; otherwise

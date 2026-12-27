@@ -277,7 +277,7 @@ config:
 
   # Optional binary flags. Each renders only when set: "" or null passes
   # nothing, so the binary default applies and an older image keeps working.
-  controlGroupCompat: ""        # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; at site and global scope all three yield the same FF0X::B control groups; kept so existing configs parse
+  controlGroupCompat: ""        # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; from image 1.39.0 all three yield the same FF0X::B control groups at site and global scope; kept so existing configs parse
   # Reference lanes, one bridge per object class. Any lane replaces egressAddr
   # for every class: a class left without a lane is withheld (counted in
   # bsl_lane_drops_total{reason="no_lane"}). Not valid with mode: receiver (the

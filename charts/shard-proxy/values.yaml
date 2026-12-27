@@ -130,7 +130,9 @@ config:
 
   # SSM (RFC 4607). See bsv-multicast/DESIGN.md#source-specific-multicast-ssm.
   # sourceMode: "ssm" (default, first-class; receivers join (S,G), PIM-SSM) or
-  # "asm" (lab/dev fallback). The group addresses are FF0X::B:idx in both modes.
+  # "asm" (lab/dev fallback). The group addresses are FF0X::B:idx in both modes
+  # from image 1.45.0; an older image puts ssm groups on FF3X::B:idx, and the two
+  # do not interoperate.
   # bindSource: required when sourceMode=ssm. MUST be unique per replica
   # (anycast across replicas breaks PIM-SSM RPF). Set to the per-pod
   # IPv6 from your Multus/Whereabouts allocation, e.g.
@@ -214,7 +216,7 @@ config:
   # Optional binary flags. Each renders only when set: "" or null passes
   # nothing, so the binary default applies and an older image keeps working.
   allowStampedIngress: null  # ALLOW_STAMPED_INGRESS: admit framed input that already carries a SeqNum (relay hop, spine collect lane; binary default false)
-  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; at site and global scope all three yield the same FF0X::B:FFFD group; kept so existing configs parse
+  controlGroupCompat: ""     # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; from image 1.45.0 all three yield the same FF0X::B:FFFD group at site and global scope; kept so existing configs parse
   ingressDedup: null         # INGRESS_DEDUP: false bypasses ingress TxID dedup entirely (binary default true)
   pprof: null                # BSP_PPROF: serve net/http/pprof at /debug/pprof/* on the metrics port (profiling only; binary default false)
   recvBatch: null            # BSP_RECV_BATCH: datagrams per recvmmsg syscall (binary default 32; 1 = per-packet path)
