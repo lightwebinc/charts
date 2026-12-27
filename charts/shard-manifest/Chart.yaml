@@ -2,7 +2,7 @@ apiVersion: v2
 name: shard-manifest
 description: BRC-139 Shard Manifest Announcement Daemon for the BSV multicast pipeline
 type: application
-version: 0.4.0
+version: 0.4.1
 # appVersion MUST equal a tag published on ghcr.io/lightwebinc/shard-manifest
 # (the chart's tag:"" default pulls this). Images are published manually via the
 # binary repo's image-publish.yml workflow; bump appVersion ONLY in lockstep with
@@ -26,6 +26,8 @@ icon: https://raw.githubusercontent.com/lightwebinc/bsv-multicast/main/.assets/i
 annotations:
   artifacthub.io/license: Apache-2.0
   artifacthub.io/changes: |
+    - kind: added
+      description: manifest.egressHoplimit (EGRESS_HOPLIMIT, the IPv6 multicast hop limit of manifests; 0 leaves the binary default, 1); read by images after 0.5.0
     - kind: changed
       description: appVersion 0.5.0: shard-common v0.34.0; source-specific groups are on the registered FF0X::B block, as any-source groups are (they were on FF3X::B). Every node of a fabric moves together, and the routers' SSM range must include the block
     - kind: changed

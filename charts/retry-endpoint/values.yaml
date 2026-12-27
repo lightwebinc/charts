@@ -82,9 +82,10 @@ config:
   # option). REQUIRED true on a COLLAPSED node: the kernel MFC only forwards the
   # retry-endpoint's locally-emitted retransmits onto the fabric tunnels (and to a
   # co-resident listener) when loop is on. null inherits the binary default (off).
-  # egressHoplimit is currently a NO-OP: the binary does not read EGRESS_HOPLIMIT
-  # (key kept for forward compatibility with shard-proxy's knob). Raise the
-  # multicast hop limit at the host level if retransmits must cross a mesh/tunnel hop.
+  # egressHoplimit -> EGRESS_HOPLIMIT: the IPv6 multicast hop limit of beacons and
+  # multicast retransmits. 0 leaves it unset (the binary default, 1, applies);
+  # raise it when they must cross a router or a mesh/tunnel hop. Read by images
+  # after 1.22.0; an older image ignores it.
   egressMulticastLoop: null
   egressHoplimit: 0
   dedupWindow: "60s"
@@ -159,6 +160,7 @@ config:
   beaconTier: 0
   beaconPreference: 128
   beaconInterval: "60s"
+  beaconPort: 9300        # destination UDP port of ADVERT beacons; must equal the listeners' beacon port (images after 1.22.0)
   beaconScope: "site"     # site | org | global | both | all
   beaconFlagsUnicast: false
   beaconFlagsMulticast: true

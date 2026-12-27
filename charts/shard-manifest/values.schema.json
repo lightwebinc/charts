@@ -59,6 +59,7 @@
         "scope": { "type": "string" },
         "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
         "mcGroupId": { "type": "string" },
+        "egressHoplimit": { "type": "integer", "minimum": 0, "maximum": 255 },
         "iface": { "type": "string" },
         "announceInterval": { "type": "string" },
         "ttl": { "type": "string" },

@@ -109,6 +109,10 @@ hard-coded default.
 - name: PUBLISHERS_REFRESH
   value: {{ .Values.manifest.publishersRefresh | quote }}
 {{- end }}
+{{- if .Values.manifest.egressHoplimit }}
+- name: EGRESS_HOPLIMIT
+  value: {{ .Values.manifest.egressHoplimit | quote }}
+{{- end }}
 - name: IFACE
   value: {{ .Values.manifest.iface | quote }}
 - name: ANNOUNCE_INTERVAL

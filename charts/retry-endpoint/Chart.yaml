@@ -2,7 +2,7 @@ apiVersion: v2
 name: retry-endpoint
 description: BSV multicast retry endpoint, caches frames and retransmits on NACK
 type: application
-version: 0.6.0
+version: 0.6.1
 # appVersion MUST equal a tag published on ghcr.io/lightwebinc/retry-endpoint
 # (the chart's tag:"" default pulls this). Images are published manually via the
 # binary repo's image-publish.yml workflow; bump appVersion ONLY in lockstep with
@@ -27,6 +27,8 @@ icon: https://raw.githubusercontent.com/lightwebinc/bsv-multicast/main/.assets/i
 annotations:
   artifacthub.io/license: Apache-2.0
   artifacthub.io/changes: |
+    - kind: added
+      description: config.beaconPort (BEACON_PORT, the destination port of ADVERT beacons); config.egressHoplimit is read by images after 1.22.0 and is no longer described as a no-op
     - kind: changed
       description: appVersion 1.22.0: shard-common v0.34.0; source-specific groups are on the registered FF0X::B block, as any-source groups are (they were on FF3X::B). Every node of a fabric moves together, and the routers' SSM range must include the block
     - kind: changed
