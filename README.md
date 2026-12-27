@@ -5,7 +5,7 @@ Helm charts for the lightwebinc multicast services, published to
 
 | chart | what it deploys |
 |---|---|
-| [arcade-bridge](charts/arcade-bridge) | the Arcade bridge |
+| [arcade-bridge](charts/arcade-bridge) | the BSV Broadcaster (Arcade) bridge |
 | [retry-endpoint](charts/retry-endpoint) | the NACK retransmission endpoint |
 | [shard-listener](charts/shard-listener) | the multicast shard listener |
 | [shard-manifest](charts/shard-manifest) | the shard manifest service |

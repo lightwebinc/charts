@@ -5,10 +5,10 @@
 > specifications.
 
 Helm chart for [arcade-bridge](https://github.com/lightwebinc/arcade-bridge): the landing-tier
-bridge that runs an **unmodified** Arcade v2 + merkle-service stack with a multicast delivery fabric
-as its transport.
+bridge that runs an **unmodified** BSV Broadcaster (Arcade v2) + merkle-service stack with a
+multicast delivery fabric as its transport.
 
-This repository packages templates, default values, JSON Schema validation, and CI workflows for
+This chart packages templates, default values, JSON Schema validation, and lint scenarios for
 the bridge. The application source lives in
 [`arcade-bridge`](https://github.com/lightwebinc/arcade-bridge).
 

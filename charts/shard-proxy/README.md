@@ -4,7 +4,7 @@
 
 Helm chart for [shard-proxy](https://github.com/lightwebinc/shard-proxy): the IPv6 multicast frame proxy in the BSV multicast transaction distribution pipeline.
 
-This repository packages templates, default values, JSON Schema validation, and CI workflows for the proxy. The application source lives in [`shard-proxy`](https://github.com/lightwebinc/shard-proxy).
+This chart packages templates, default values, JSON Schema validation, and lint scenarios for the proxy. The application source lives in [`shard-proxy`](https://github.com/lightwebinc/shard-proxy).
 
 ## Install
 

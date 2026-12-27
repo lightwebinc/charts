@@ -1,8 +1,9 @@
 # Default values for shard-listener.
-# Most binary flags are exposed under .config (advanced ones empty/disabled by
-# default); the NACK tail-probe family, -rebucket-relay, -retry-tee
-# (RETRY_TEE, image >= 1.24.1), -control-group-compat, -manifest-beacon-port,
-# -reassembly-ttl and -reassembly-max-age are extraEnv-only.
+# The binary's flags are exposed under .config (advanced ones empty/disabled by
+# default). The optional flags at the end of .config (the NACK family, the
+# reference lanes, -rebucket-relay, -retry-tee, -retry-tee-skip-source,
+# -control-group-compat, -manifest-beacon-port, -reassembly-ttl and
+# -reassembly-max-age) render only when set.
 
 # When workloadType=Deployment, replicaCount controls replicas.
 # When workloadType=DaemonSet, replicaCount is ignored (one pod per matching node).
@@ -65,13 +66,9 @@ networking:
   host:
     dnsPolicy: ClusterFirstWithHostNet
 
-# Most flags in shard-listener/config/config.go; the NACK tail-probe family
-# (-nack-backoff-base, -nack-tail-probe*, -nack-max-flows, -nack-max-forward-jump)
-# -rebucket-relay, -retry-tee (RETRY_TEE), -control-group-compat,
-# -manifest-beacon-port, -reassembly-ttl and -reassembly-max-age are settable
-# via extraEnv (all
-# honored by the default appVersion; on older pins -nack-tail-probe* needs
-# image >= 1.15.0, -rebucket-relay >= 1.10.1 and -retry-tee >= 1.24.1).
+# Mirrors the flags in shard-listener/config/config.go. The optional flags at
+# the end are all honored by the default appVersion; the README lists the
+# image each one needs on an older pin.
 config:
   multicastIf: "eth0"
   listenPort: 9001
@@ -280,7 +277,7 @@ config:
 
   # Optional binary flags. Each renders only when set: "" or null passes
   # nothing, so the binary default applies and an older image keeps working.
-  controlGroupCompat: ""        # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived (BRC-129 control groups, FF0x to FF3x move)
+  controlGroupCompat: ""        # CONTROL_GROUP_COMPAT: asm-only | both (binary default) | derived; at site and global scope all three yield the same FF0X::B control groups; kept so existing configs parse
   # Reference lanes, one bridge per object class. Any lane replaces egressAddr
   # for every class: a class left without a lane is withheld (counted in
   # bsl_lane_drops_total{reason="no_lane"}). Not valid with mode: receiver (the
