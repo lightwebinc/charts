@@ -156,7 +156,7 @@ config:
   coalesce: false            # COALESCE: master switch
   coalesceMaxBytes: 1500     # COALESCE_MAX_BYTES: max bundle datagram size (0 ⇒ 1500, the Ethernet MTU baseline)
   coalesceMaxMembers: 0      # COALESCE_MAX_MEMBERS: max transactions per bundle (0 = MTU-bound)
-  coalesceCarryTxid: false   # COALESCE_CARRY_TXID: carry per-member TxID on the wire (dedup/billing) vs recompute
+  coalesceCarryTxid: false   # COALESCE_CARRY_TXID: carry per-member TxID on the wire (dedup/accounting) vs recompute
 
   # Two-tier ingress TxID deduplication.
   # Tier-1: in-process LRU (always active when localCap > 0).
